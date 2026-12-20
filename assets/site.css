@@ -306,7 +306,7 @@ footer .fl{display:grid;gap:4px}
 
 
 /* ---- single-brand additions ---- */
-.brand .lgo{width:42px;height:42px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--acc)}
+.brand .lgo{width:42px;height:42px;flex:none;border-radius:50%;background:transparent;display:grid;place-items:center;box-shadow:0 0 0 2px var(--acc)}
 .brand .lgo img{width:80%;height:80%;object-fit:contain}
 body.b-a .brand .lgo{border-radius:12px}
 .brand .nm{display:block;line-height:1.25}
