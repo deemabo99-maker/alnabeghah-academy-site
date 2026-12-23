@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="en" dir="ltr"><head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-93BG+akriMDQ6e6son1ZQc7RAy7SDmTT6jxg5+H1eUk=' 'sha256-ORpt0bRaEeReMlSDhB0sMrulg/TKtX5gjcGZuOy+c/M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" id="nb-csp">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Al-Nabigha Foundation for Research and Scientific Services | Publishing, admission and research guidance</title>
 <meta name="description" content="Al-Nabigha guides researchers in Saudi Arabia, the Gulf and the Arab world: thesis methodology, statistics training, choosing a trustworthy journal and preparing to publish, language review and university applications. Your first consultation is free.">
@@ -220,10 +222,10 @@ html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-be
 <input id="n-name" name="name" type="text" autocomplete="name" required minlength="3" maxlength="80" placeholder="e.g. Sara Ahmad">
 <small class="err" id="n-name-err" role="alert"></small></div>
 <div class="fld"><label for="n-phone">Phone number (WhatsApp)</label>
-<input id="n-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" placeholder="+962 7X XXX XXXX">
+<input id="n-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" placeholder="+962 7X XXX XXXX" maxlength="20">
 <small class="err" id="n-phone-err" role="alert"></small></div>
 <div class="fld"><label for="n-email">Email address</label>
-<input id="n-email" name="email" type="email" inputmode="email" autocomplete="email" required dir="ltr" placeholder="name@example.com">
+<input id="n-email" name="email" type="email" inputmode="email" autocomplete="email" required dir="ltr" placeholder="name@example.com" maxlength="120">
 <small class="err" id="n-email-err" role="alert"></small></div>
 <div class="fld"><label for="n-svc">The service you need <span class="opt">(optional)</span></label>
 <select id="n-svc" name="service"><option value="">Choose…</option><option>Scientific publishing guidance</option><option>Choosing and verifying a journal</option><option>Language review and academic editing</option><option>University admissions guidance</option><option>Statistics and data-collection training</option><option>Private sessions and undergraduate projects</option><option>Checking a journal before submitting</option><option>Studying in Spain</option><option>Something else</option></select></div>
@@ -253,8 +255,9 @@ function err(el,msg){var e=document.getElementById(el.id+"-err");if(e)e.textCont
 f.addEventListener("submit",function(ev){
  ev.preventDefault();
  var n=q("name"),p=q("phone"),m=q("email"),s=q("service");
- var name=n.value.replace(/\s+/g," ").trim(),email=m.value.trim();
- var phone=p.value.replace(/[\s\-().]/g,"");if(phone.indexOf("00")===0)phone="+"+phone.slice(2);
+ function cl(v){return String(v).replace(/[\u0000-\u001F\u007F<>{}\[\]\\]/g," ")}
+ var name=cl(n.value).replace(/\s+/g," ").trim().slice(0,80),email=cl(m.value).replace(/\s+/g,"").slice(0,120);
+ var phone=cl(p.value).slice(0,30).replace(/[\s\-().]/g,"");if(phone.indexOf("00")===0)phone="+"+phone.slice(2);
  phone=phone.replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776});
  var ok=true,first=null;
  if(name.length<3){err(n,"Please enter your name (at least 3 letters).");ok=false;first=first||n}else err(n);

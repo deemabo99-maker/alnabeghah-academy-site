@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-93BG+akriMDQ6e6son1ZQc7RAy7SDmTT6jxg5+H1eUk=' 'sha256-CgH7gd2V6dczUq2/PTcks3L5nzUh+bIat5DKaMVlKAs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" id="nb-csp">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>المؤسسة النابغة للخدمات البحثية والعلمية — إرشاد في النشر العلمي والقبول الجامعي والمنهجية</title>
 <meta name="description" content="المؤسسة النابغة للخدمات البحثية والعلمية: إرشاد في النشر العلمي واختيار المجلات الموثوقة، وتدقيق لغوي، وإرشاد في القبول الجامعي ومنها إسبانيا، ومنهجية الرسالة، ودورات برامج التحليل. الاستشارة الأولى مجانية.">
@@ -219,10 +221,10 @@ html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-be
 <input id="n-name" name="name" type="text" autocomplete="name" required minlength="3" maxlength="80" placeholder="مثال: سارة أحمد">
 <small class="err" id="n-name-err" role="alert"></small></div>
 <div class="fld"><label for="n-phone">رقم الهاتف (واتساب)</label>
-<input id="n-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" placeholder="+962 7X XXX XXXX">
+<input id="n-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" placeholder="+962 7X XXX XXXX" maxlength="20">
 <small class="err" id="n-phone-err" role="alert"></small></div>
 <div class="fld"><label for="n-email">البريد الإلكتروني</label>
-<input id="n-email" name="email" type="email" inputmode="email" autocomplete="email" required dir="ltr" placeholder="name@example.com">
+<input id="n-email" name="email" type="email" inputmode="email" autocomplete="email" required dir="ltr" placeholder="name@example.com" maxlength="120">
 <small class="err" id="n-email-err" role="alert"></small></div>
 <div class="fld"><label for="n-svc">الخدمة التي تهمّك <span class="opt">(اختياري)</span></label>
 <select id="n-svc" name="service"><option value="">اختر…</option><option>الإرشاد في النشر العلمي</option><option>اختيار المجلة والتحقق منها</option><option>التدقيق اللغوي والتحرير الأكاديمي</option><option>الإرشاد في القبول الجامعي</option><option>التدريب الإحصائي وجمع البيانات</option><option>جلسات خاصة ومشاريع البكالوريوس</option><option>التحقق من مجلة قبل الإرسال</option><option>الدراسة في إسبانيا</option><option>غير ذلك</option></select></div>
@@ -252,8 +254,9 @@ function err(el,msg){var e=document.getElementById(el.id+"-err");if(e)e.textCont
 f.addEventListener("submit",function(ev){
  ev.preventDefault();
  var n=q("name"),p=q("phone"),m=q("email"),s=q("service");
- var name=n.value.replace(/\s+/g," ").trim(),email=m.value.trim();
- var phone=p.value.replace(/[\s\-().]/g,"");if(phone.indexOf("00")===0)phone="+"+phone.slice(2);
+ function cl(v){return String(v).replace(/[\u0000-\u001F\u007F<>{}\[\]\\]/g," ")}
+ var name=cl(n.value).replace(/\s+/g," ").trim().slice(0,80),email=cl(m.value).replace(/\s+/g,"").slice(0,120);
+ var phone=cl(p.value).slice(0,30).replace(/[\s\-().]/g,"");if(phone.indexOf("00")===0)phone="+"+phone.slice(2);
  phone=phone.replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776});
  var ok=true,first=null;
  if(name.length<3){err(n,"اكتب اسمك (3 أحرف على الأقل).");ok=false;first=first||n}else err(n);
